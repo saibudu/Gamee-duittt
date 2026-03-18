@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Game Duit</title>
+</head>
+<body>
+<style>
+  body{
+    background-color: brown ;
+  }
+  h1 {
+    margin: 80px;
+    color: white;
+  }
+  p {
+    color: white;
+  }
+  button {
+    background-color: lightblue;
+    color: Red;
+  }
+</style>
+  
+
+<h1>Game Duit 💰</h1>
+
+<p id="duit">Duit: 100</p>
+
+<button onclick="kerja()">Kerja (+10)</button>
+<button onclick="beli()">Beli (-20)</button>
+<button onclick="judi()">Judi (-60 / +100)</button>
+<script>
+let duit = 100;
+
+function updateDuit() {
+  document.getElementById("duit").innerText = "Duit: " + duit;
+}
+
+function kerja() {
+  duit += 10;
+  updateDuit();
+}
+
+function beli() {
+  if (duit >= 20) {
+    duit -= 20;
+    updateDuit();
+  } else {
+    alert("Duit tidak cukup!");
+  }
+}
+
+function judi() {
+  let random = Math.random();
+  if (random > 0.5) {
+    duit += 100;
+    alert("OMAGAH KAMU MENANG JUDIIII, duit mu +100");
+    
+  } else {
+    duit -= 60;
+    alert("makanya jangan sok sok an judi duit kamu -60")
+  
+  }
+  updateDuit()
+   
+}
+  
+</script>
+
+</body>
+</html>
